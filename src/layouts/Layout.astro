@@ -1,23 +1,31 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'Jeremmy F. Gonzalez | Desarrollador de software',
+	description = 'Portafolio de Jeremmy F. Gonzalez, desarrollador de software en Venezuela. PHP, Laravel, Python, IA, WordPress y proyectos destacados.',
+} = Astro.props;
+---
+
 <!doctype html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<meta name="description" content={description} />
+		<meta name="color-scheme" content="dark" />
+		<title>{title}</title>
+		<script is:inline>document.documentElement.classList.add('js');</script>
 	</head>
 	<body>
+		<div class="bg-grid" aria-hidden="true"></div>
 		<slot />
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

@@ -1,11 +1,583 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import GlassCard from '../components/GlassCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Tag from '../components/Tag.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import projectClinico from '../assets/sistema-gestion-procesos-clinicos.jpeg';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const profile = {
+	name: 'Jeremmy F. Gonzalez',
+	role: 'Desarrollador de software',
+	meta: 'Estudiante de Ingeniería Informática (último año) · Venezuela (UTC-4)',
+	bio: 'Técnico Superior en Informática. Desarrollo aplicaciones web con PHP y Laravel, sistemas con Python e IA, y tiendas en línea con WordPress. Busco trabajo remoto, de medio tiempo y por tareas.',
+	email: 'jeremmy.gonzalez.dev@gmail.com',
+	linkedin: 'https://www.linkedin.com/in/jeremmy-gonzalez-estrada-b8b8ba284/',
+	github: 'https://github.com/HECHEMAMA',
+	avatar: 'https://avatars.githubusercontent.com/u/148731376?s=240&v=4',
+};
+
+const techGroups = [
+	{ title: 'Lenguajes', items: ['PHP (nivel alto)', 'Python'] },
+	{ title: 'Frameworks y CMS', items: ['Laravel', 'WordPress', 'WooCommerce'] },
+	{ title: 'Bases de datos', items: ['MySQL', 'PostgreSQL'] },
+	{ title: 'Herramientas', items: ['Git', 'GitHub', 'Docker', 'PNPM'] },
+];
+
+const projects = [
+	{
+		title: 'Sistema de Gestión de Procesos Clínicos',
+		context: 'Servicio de Dermatología, Ciudad Hospitalaria Enrique Tejera · Trabajo en equipo de 3 personas',
+		description:
+			'Aplicación web que digitaliza las historias clínicas que antes se llevaban en papel, reduciendo el tiempo de búsqueda y el costo de crear una historia por paciente.',
+		stack: ['Laravel', 'Docker', 'MySQL'],
+		repoUrl: '[enlace al repositorio]',
+		image: projectClinico,
+		imageAlt: 'Vista del sistema de gestión de procesos clínicos',
+	},
+	{
+		title: 'Sistema de análisis de lesiones dermatológicas',
+		context: 'Proyecto individual',
+		description:
+			'Sistema que apoya al especialista a llegar a una conclusión mediante un modelo de IA preentrenado.',
+		stack: ['Python', 'PostgreSQL'],
+		repoUrl: '[enlace al repositorio]',
+	},
+];
 ---
 
 <Layout>
-	<Welcome />
+	<main class="page container">
+		<header id="inicio" class="hero glass">
+			<img
+				class="avatar reveal"
+				style="--reveal-delay: 0ms;"
+				src={profile.avatar}
+				alt={`Foto de perfil de ${profile.name}`}
+				width="88"
+				height="88"
+				loading="eager"
+				decoding="async"
+				fetchpriority="high"
+			/>
+			<div class="hero-top reveal" style="--reveal-delay: 100ms;">
+				<p class="eyebrow">{profile.role}</p>
+				<h1>{profile.name}</h1>
+				<p class="meta">{profile.meta}</p>
+			</div>
+			<p class="status-pill reveal" style="--reveal-delay: 200ms;" aria-label="Disponibilidad actual">
+				<span class="dot" aria-hidden="true"></span>
+				Disponible para remoto, medio tiempo y proyectos
+			</p>
+			<p class="bio reveal" style="--reveal-delay: 300ms;">{profile.bio}</p>
+			<div class="hero-actions reveal" style="--reveal-delay: 400ms;" aria-label="Acciones principales">
+				<a class="button button-primary" href={`mailto:${profile.email}`}>
+					<svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+						<path d="M3.5 5.5h13v9h-13z" stroke="currentColor" stroke-width="1.5" rx="2" />
+						<path d="M4 6l6 5 6-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+					</svg>
+					<span>Correo</span>
+				</a>
+				<a class="button" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+					<svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+						<path d="M6 8v6M6 6.2a.2.2 0 1 0 0-.4.2.2 0 0 0 0 .4ZM9 14V8m0 2.2c0-1.4 1-2.2 2.3-2.2S14 8.8 14 10.2V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+						<rect x="3.5" y="3.5" width="13" height="13" rx="3" stroke="currentColor" stroke-width="1.5" />
+					</svg>
+					<span>LinkedIn</span>
+				</a>
+				<a class="button" href={profile.github} target="_blank" rel="noopener noreferrer">
+					<svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+						<path d="M7.5 15.5c-3 .8-3-1.7-4.2-2m8.4 4v-2.2c0-.6.1-.9-.3-1.3 2.3-.3 4.6-1.1 4.6-5 0-1.1-.4-2-1-2.7.1-.3.4-1.3-.1-2.7 0 0-.8-.3-2.8 1a9.5 9.5 0 0 0-5 0c-2-1.3-2.8-1-2.8-1-.5 1.4-.2 2.4-.1 2.7-.6.7-1 1.6-1 2.7 0 3.9 2.3 4.7 4.6 5-.3.3-.4.8-.4 1.3v2.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+					</svg>
+					<span>GitHub</span>
+				</a>
+			</div>
+			<nav class="quick-nav reveal" style="--reveal-delay: 500ms;" aria-label="Secciones del portafolio">
+				<a href="#tecnologias">Tecnologías</a>
+				<a href="#ia">IA</a>
+				<a href="#proyectos">Proyectos</a>
+				<a href="#experiencia">Freelance</a>
+				<a href="#formacion">Educación</a>
+				<a href="#contacto">Contacto</a>
+			</nav>
+		</header>
+
+		<section id="tecnologias" class="section reveal" style="--reveal-delay: 0ms;">
+			<SectionHeading title="Tecnologías" subtitle="Herramientas y lenguajes con los que construyo soluciones." />
+			<GlassCard class="content-card">
+				<div class="tech-grid">
+					{techGroups.map((group) => (
+						<div class="tech-group">
+							<h3>{group.title}</h3>
+							<div class="tags">
+								{group.items.map((item) => <Tag label={item} />)}
+							</div>
+						</div>
+					))}
+				</div>
+			</GlassCard>
+		</section>
+
+		<section id="ia" class="section reveal" style="--reveal-delay: 0ms;">
+			<SectionHeading title="Desarrollo con IA" subtitle="Aceleración con criterio y supervisión." />
+			<GlassCard class="content-card highlight-card">
+				<p class="lead-text">
+					Antes de empezar un proyecto defino reglas y <em>skills</em> para la IA, y superviso todo lo que
+					genera de acuerdo con ellas. La IA acelera el trabajo; la revisión y las decisiones son mías.
+				</p>
+			</GlassCard>
+		</section>
+
+		<section id="proyectos" class="section reveal" style="--reveal-delay: 0ms;">
+			<SectionHeading title="Proyectos destacados" subtitle="Trabajo aplicado en contextos reales." />
+			<!-- Reemplazar aquí los enlaces de repositorios de proyectos y el enlace del portafolio cuando estén disponibles -->
+			<div class="projects-list">
+				{projects.map((project, index) => (
+					<ProjectCard {...project} class="reveal" style={`--reveal-delay: ${index * 100}ms;`} />
+				))}
+			</div>
+		</section>
+
+		<section id="experiencia" class="section reveal" style="--reveal-delay: 0ms;">
+			<SectionHeading title="Experiencia freelance" />
+			<GlassCard class="content-card highlight-card">
+				<p class="lead-text">Creación de unas 5 tiendas en línea con WordPress y WooCommerce, trabajando de forma independiente.</p>
+			</GlassCard>
+		</section>
+
+		<section id="formacion" class="section reveal" style="--reveal-delay: 0ms;">
+			<SectionHeading title="Educación e idiomas" />
+			<div class="split-grid">
+				<GlassCard class="content-card info-card">
+					<h3>Educación</h3>
+					<ul class="clean-list">
+						<li><strong>Ingeniería Informática</strong><span class="muted">En curso, un año para graduarme</span></li>
+						<li><strong>Técnico Superior en Informática</strong><span class="muted">Graduado</span></li>
+					</ul>
+				</GlassCard>
+				<GlassCard class="content-card info-card">
+					<h3>Idiomas</h3>
+					<ul class="clean-list">
+						<li><strong>Español</strong><span class="muted">Nativo</span></li>
+						<li><strong>Inglés</strong><span class="muted">Básico escrito, lectura de documentación técnica</span></li>
+					</ul>
+				</GlassCard>
+			</div>
+		</section>
+
+		<section id="contacto" class="section reveal" style="--reveal-delay: 0ms;">
+			<SectionHeading title="Contacto y disponibilidad" subtitle="Abierto a colaborar en remoto." />
+			<GlassCard class="content-card contact-card">
+				<ul class="contact-list">
+					<li>
+						<span class="label">Correo</span>
+						<a href={`mailto:${profile.email}`}>{profile.email}</a>
+					</li>
+					<li>
+						<span class="label">LinkedIn</span>
+						<a href={profile.linkedin} target="_blank" rel="noopener noreferrer">Jeremmy González</a>
+					</li>
+					<li>
+						<span class="label">GitHub</span>
+						<a href={profile.github} target="_blank" rel="noopener noreferrer">HECHEMAMA</a>
+					</li>
+					<li>
+						<span class="label">Disponibilidad</span>
+						<span>Medio tiempo, trabajo por tareas o proyectos, horario flexible incluyendo noches.</span>
+					</li>
+				</ul>
+			</GlassCard>
+		</section>
+
+		<footer class="footer muted reveal" style="--reveal-delay: 0ms;">
+			<p>© {new Date().getFullYear()} {profile.name}</p>
+		</footer>
+	</main>
+
+	<script is:inline>
+		document.documentElement.classList.add('js');
+		(() => {
+			const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			const reveals = Array.from(document.querySelectorAll('.reveal'));
+			const sections = document.querySelectorAll('main section[id]');
+			const navLinks = document.querySelectorAll('.quick-nav a[href^="#"]');
+
+			const show = (el) => el.classList.add('is-visible');
+
+			if (reduce || !('IntersectionObserver' in window)) {
+				reveals.forEach(show);
+			} else {
+				const revealObserver = new IntersectionObserver(
+					(entries) => {
+						entries.forEach((entry) => {
+							if (entry.isIntersecting) {
+								show(entry.target);
+								revealObserver.unobserve(entry.target);
+							}
+						});
+					},
+					{ threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+				);
+				reveals.forEach((el) => revealObserver.observe(el));
+				window.requestAnimationFrame(() => {
+					reveals.forEach((el) => {
+						const r = el.getBoundingClientRect();
+						if (r.top < window.innerHeight * 0.92) show(el);
+					});
+				});
+			}
+
+			if ('IntersectionObserver' in window && sections.length && navLinks.length) {
+				const setActive = (id) => {
+					navLinks.forEach((link) => {
+						const active = link.getAttribute('href') === `#${id}`;
+						link.classList.toggle('active', active);
+						if (active) link.setAttribute('aria-current', 'true');
+						else link.removeAttribute('aria-current');
+					});
+				};
+
+				const sectionObserver = new IntersectionObserver(
+					(entries) => {
+						entries.forEach((entry) => {
+							if (entry.isIntersecting) setActive(entry.target.id);
+						});
+					},
+					{ rootMargin: '-30% 0px -55% 0px', threshold: 0.01 }
+				);
+				sections.forEach((section) => sectionObserver.observe(section));
+			}
+		})();
+	</script>
 </Layout>
+
+<style>
+	.page {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-6);
+		padding-block: 2.5rem 4rem;
+	}
+
+	.hero {
+		width: 100%;
+		padding: 2.25rem 1.5rem 1.75rem;
+		text-align: left;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.9rem;
+		overflow: hidden;
+		isolation: isolate;
+	}
+
+	.hero::after {
+		content: "";
+		position: absolute;
+		width: 26rem;
+		height: 16rem;
+		top: -6rem;
+		left: 50%;
+		transform: translateX(-50%);
+		background: radial-gradient(circle, rgba(110, 231, 255, 0.22) 0%, rgba(139, 92, 246, 0.12) 35%, transparent 70%);
+		filter: blur(20px);
+		z-index: -1;
+		pointer-events: none;
+	}
+
+	.avatar {
+		width: 5.75rem;
+		height: 5.75rem;
+		border-radius: 1.6rem;
+		object-fit: cover;
+		display: block;
+		border: 1px solid rgba(255, 255, 255, 0.35);
+		box-shadow:
+			0 12px 30px rgba(110, 231, 255, 0.18),
+			0 0 0 6px rgba(255, 255, 255, 0.04);
+		margin-bottom: 0.15rem;
+		background: rgba(255, 255, 255, 0.06);
+	}
+
+	.hero-top {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.35rem;
+	}
+
+	.eyebrow {
+		margin: 0;
+		color: var(--color-accent);
+		font-weight: 600;
+		letter-spacing: 0.03em;
+		font-size: 0.98rem;
+	}
+
+	.hero h1 {
+		margin-bottom: 0;
+	}
+
+	.meta {
+		margin: 0;
+		color: var(--color-text-muted);
+		font-size: 0.98rem;
+		max-width: 34ch;
+	}
+
+	.status-pill {
+		position: fixed;
+		top: max(0.75rem, env(safe-area-inset-top));
+		right: max(0.75rem, env(safe-area-inset-right));
+		z-index: 60;
+		margin: 0;
+		display: inline-flex;
+		align-items: flex-start;
+		flex-wrap: wrap;
+		gap: 0.55rem;
+		padding: 0.5rem 0.85rem;
+		max-width: min(18rem, calc(100vw - 1.5rem));
+		border-radius: 18px;
+		border: 1px solid rgba(110, 231, 255, 0.28);
+		background: rgba(110, 231, 255, 0.12);
+		backdrop-filter: blur(14px) saturate(140%);
+		-webkit-backdrop-filter: blur(14px) saturate(140%);
+		box-shadow: 0 10px 30px rgba(2, 6, 23, 0.35);
+		color: #dffaff;
+		font-size: 0.88rem;
+		font-weight: 500;
+		line-height: 1.4;
+		text-align: left;
+	}
+
+	.dot {
+		width: 0.55rem;
+		height: 0.55rem;
+		margin-top: 0.32rem;
+		border-radius: 50%;
+		background: #34d399;
+		box-shadow: 0 0 0 5px rgba(52, 211, 153, 0.15);
+		flex-shrink: 0;
+	}
+
+	.bio {
+		max-width: 60ch;
+		margin: 0.2rem 0 0.35rem;
+		font-size: 1.04rem;
+		color: var(--color-text);
+		text-align: left;
+	}
+
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-start;
+		gap: 0.7rem;
+		margin-top: 0.15rem;
+	}
+
+	.btn-icon {
+		width: 1rem;
+		height: 1rem;
+		flex-shrink: 0;
+	}
+
+	.quick-nav {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-start;
+		gap: 0.55rem;
+		margin-top: 0.5rem;
+	}
+
+	.quick-nav a {
+		color: var(--color-text-muted);
+		text-decoration: none;
+		font-size: 0.93rem;
+		padding: 0.45rem 0.75rem;
+		border-radius: 999px;
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		background: rgba(255, 255, 255, 0.03);
+		transition: transform 0.25s ease, opacity 0.25s ease;
+	}
+
+	.quick-nav a:hover {
+		color: var(--color-heading);
+		border-color: rgba(255, 255, 255, 0.22);
+		background: rgba(255, 255, 255, 0.08);
+		transform: translateY(-1px);
+	}
+
+	.quick-nav a.active {
+		color: var(--color-heading);
+		border-color: rgba(110, 231, 255, 0.45);
+		background: rgba(110, 231, 255, 0.14);
+	}
+
+	.quick-nav a:active {
+		transform: translateY(0);
+	}
+
+	.section {
+		width: 100%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.3rem;
+		scroll-margin-top: 2rem;
+	}
+
+	.content-card {
+		width: 100%;
+	}
+
+	.highlight-card {
+		text-align: left;
+	}
+
+	.lead-text {
+		margin: 0;
+		max-width: 62ch;
+		font-size: 1.03rem;
+		color: var(--color-text);
+	}
+
+	.tech-grid {
+		display: grid;
+		gap: 1.2rem;
+	}
+
+	.tech-group h3 {
+		text-align: left;
+		margin-bottom: 0.65rem;
+		font-size: 0.98rem;
+		color: var(--color-text-muted);
+		font-weight: 600;
+		letter-spacing: 0.01em;
+	}
+
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-start;
+		gap: 0.5rem;
+	}
+
+	.projects-list {
+		width: 100%;
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.split-grid {
+		width: 100%;
+		display: grid;
+		gap: 1rem;
+	}
+
+	.info-card h3 {
+		text-align: left;
+		margin-bottom: 0.8rem;
+	}
+
+	.clean-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 0.85rem;
+	}
+
+	.clean-list li {
+		color: var(--color-text);
+		display: grid;
+		gap: 0.15rem;
+		text-align: left;
+	}
+
+	.clean-list strong {
+		color: var(--color-heading);
+		font-weight: 600;
+	}
+
+	.contact-card {
+		padding-block: 1.4rem;
+	}
+
+	.contact-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 1rem;
+	}
+
+	.contact-list li {
+		display: grid;
+		gap: 0.2rem;
+		text-align: left;
+	}
+
+	.label {
+		font-family: 'Space Grotesk', system-ui, sans-serif;
+		font-size: 0.82rem;
+		text-transform: uppercase;
+		letter-spacing: 0.09em;
+		color: var(--color-text-muted);
+	}
+
+	.footer {
+		margin-top: 0.25rem;
+		font-size: 0.93rem;
+		text-align: left;
+		align-self: flex-start;
+		width: 100%;
+	}
+
+	.footer p {
+		margin: 0;
+		color: var(--color-text-muted);
+	}
+
+	@media (min-width: 768px) {
+		.page {
+			padding-top: 3.5rem;
+			gap: var(--space-7);
+		}
+		.hero {
+			padding: 3rem 2.5rem 2.25rem;
+			gap: 1rem;
+		}
+		.avatar {
+			width: 6.25rem;
+			height: 6.25rem;
+		}
+		.bio {
+			font-size: 1.08rem;
+		}
+		.tech-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 1.5rem 1.25rem;
+		}
+		.split-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.contact-list li {
+			grid-template-columns: 9.5rem 1fr;
+			align-items: baseline;
+			text-align: left;
+			gap: 1rem;
+		}
+		.label {
+			text-align: left;
+		}
+	}
+
+	@media (max-width: 380px) {
+		.hero-actions .button {
+			width: 100%;
+		}
+	}
+</style>

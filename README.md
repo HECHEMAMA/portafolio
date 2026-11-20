@@ -2,7 +2,7 @@
 
 **Desarrollador de software** | Estudiante de Ingeniería Informática (último año) | Venezuela (UTC-4)
 
-Técnico Superior en Informática. Desarrollo aplicaciones web con PHP y Laravel, sistemas con Python e IA, y tiendas en línea con WordPress. Busco trabajo **remoto, de medio tiempo y por tareas**.
+Técnico Superior en Informática. Me gusta desarrollar software tanto en **frontend** como en **backend**: he hecho aplicaciones web con PHP y Laravel, un sistema con Python e IA, y tiendas en línea con WordPress. Busco trabajo **remoto, de medio tiempo y por tareas**.
 
 ## 🛠️ Tecnologías
 
@@ -22,14 +22,14 @@ Técnico Superior en Informática. Desarrollo aplicaciones web con PHP y Laravel
 
 ## 🤖 Desarrollo con IA
 
-Antes de empezar un proyecto defino reglas y *skills* para la IA, y superviso todo lo que genera de acuerdo con ellas. La IA acelera el trabajo; la revisión y las decisiones son mías.
+Antes de cada proyecto defino reglas y *skills* para la IA (convenciones, estructura, buenas prácticas) y reviso cada resultado contra ellas. La IA acelera el trabajo; las decisiones técnicas siguen siendo mías.
 
 ## 📁 Proyectos destacados
 
 ### Sistema de Gestión de Procesos Clínicos
 Servicio de Dermatología, Ciudad Hospitalaria Enrique Tejera. *(Trabajo en equipo de 3 personas)*
 
-Aplicación web que digitaliza las historias clínicas que antes se llevaban en papel, reduciendo el tiempo de búsqueda y el costo de crear una historia por paciente.
+Aplicación web que digitaliza las historias clínicas que antes se llevaban en papel, para reducir el tiempo de búsqueda y el costo de crear una historia por paciente. Aún no está en producción.
 
 - **Stack:** Laravel, Docker, MySQL
 - **Repositorio:** [enlace al repositorio]
@@ -42,14 +42,20 @@ Sistema que apoya al especialista a llegar a una conclusión mediante un modelo 
 - **Stack:** Python, PostgreSQL
 - **Repositorio:** [enlace al repositorio]
 
-## 🛒 Experiencia freelance
+## 🛒 Experiencia freelance: tiendas en línea con WordPress
 
-Creación de unas 5 tiendas en línea con WordPress y WooCommerce, trabajando de forma independiente.
+Desarrollé unas 5 tiendas con WordPress y WooCommerce, trabajando de forma independiente. En cada una me encargué de:
+
+- Configuración integral de la tienda.
+- Diseño a partir de las referencias del cliente.
+- Optimización de imágenes y carga del inventario.
+- Capacitación al cliente para que gestionara su inventario por su cuenta.
+- Pasarela de pedidos con WhatsApp mediante un plugin que desarrollé.
 
 ## 🎓 Educación
 
 - Ingeniería Informática (en curso, un año para graduarme)
-- Técnico Superior en Informática (graduado)
+- Técnico Superior Universitario (TSU) en Informática (2022 – 2024), graduado
 
 ## 🌐 Idiomas
 

@@ -1,0 +1,33 @@
+---
+interface Props {
+	title: string;
+	subtitle?: string;
+	class?: string;
+	[key: string]: any;
+}
+
+const { title, subtitle, class: className = '', ...rest } = Astro.props;
+---
+
+<div class:list={['section-heading', className]} {...rest}>
+	<h2>{title}</h2>
+	{subtitle && <p class="muted">{subtitle}</p>}
+</div>
+
+<style>
+	.section-heading {
+		text-align: left;
+		align-self: flex-start;
+		margin-bottom: 1.1rem;
+		width: 100%;
+		padding-left: 0.15rem;
+	}
+	h2 {
+		margin-bottom: 0.35rem;
+	}
+	p {
+		margin: 0;
+		max-width: 42ch;
+		font-size: 0.98rem;
+	}
+</style>
