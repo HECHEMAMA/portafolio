@@ -160,8 +160,9 @@
       width: 100%;
     }
     .hero {
+      position: relative;
       width: 100%;
-      padding: 1.5rem 1.25rem;
+      padding: 4.5rem 1.25rem 1.5rem;
       text-align: left;
       display: flex;
       flex-direction: column;
@@ -188,22 +189,22 @@
       max-width: 40ch;
     }
     .badge {
-      position: fixed;
-      top: max(0.75rem, env(safe-area-inset-top));
-      right: max(0.75rem, env(safe-area-inset-right));
-      z-index: 60;
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      z-index: 2;
       display: inline-flex;
       align-items: flex-start;
       flex-wrap: wrap;
       gap: 0.5rem;
       padding: 0.5rem 0.8rem;
-      max-width: min(18rem, calc(100vw - 1.5rem));
+      max-width: min(18rem, calc(100% - 2rem));
       border-radius: 18px;
       border: 1px solid rgba(34, 211, 238, 0.35);
       background: rgba(34, 211, 238, 0.14);
       backdrop-filter: blur(12px) saturate(140%);
       -webkit-backdrop-filter: blur(12px) saturate(140%);
-      box-shadow: 0 10px 30px rgba(3, 7, 18, 0.35);
+      box-shadow: 0 10px 30px rgba(3, 7, 18, 0.25);
       color: #d9fbff;
       font-size: 0.88rem;
       font-weight: 500;
@@ -304,7 +305,7 @@
 
     @media (min-width: 720px) {
       .page { padding: 2.5rem 0 4rem; gap: 2rem; }
-      .hero { padding: 2.25rem 2rem; }
+      .hero { padding: 4.75rem 2rem 2.25rem; }
       .card { padding: 1.5rem; }
       .grid.tech { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
