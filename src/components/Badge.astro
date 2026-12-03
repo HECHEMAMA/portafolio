@@ -1,0 +1,28 @@
+---
+interface Props {
+	label: string;
+	tone?: 'primary' | 'accent' | 'neutral';
+	class?: string;
+}
+
+const { label, tone = 'primary', class: className = '' } = Astro.props;
+
+const tones = {
+	primary:
+		'bg-light-surface-variant text-light-primary dark:bg-dark-surface-variant dark:text-dark-primary',
+	accent:
+		'bg-accent-soft text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container',
+	neutral:
+		'bg-light-surface-container-low text-light-on-surface-variant dark:bg-dark-surface-container dark:text-dark-on-surface-variant',
+};
+---
+
+<span
+	class:list={[
+		'inline-flex shrink-0 items-center rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm',
+		tones[tone],
+		className,
+	]}
+>
+	{label}
+</span>

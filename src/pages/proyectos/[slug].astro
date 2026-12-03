@@ -1,0 +1,174 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import ProjectHeader from '../../components/ProjectHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import GlassCard from '../../components/GlassCard.astro';
+import Badge from '../../components/Badge.astro';
+import Button from '../../components/Button.astro';
+import { projects, profile } from '../../data/content';
+import type { Project } from '../../data/content';
+
+export function getStaticPaths() {
+	return projects
+		.filter((project) => project.detail)
+		.map((project) => ({
+			params: { slug: project.slug },
+			props: { project },
+		}));
+}
+
+interface Props {
+	project: Project;
+}
+
+const { project } = Astro.props;
+const detail = project.detail!;
+---
+
+<Layout
+	title={`${project.title} | ${profile.name}`}
+	description={detail.longDescription}
+>
+	<ProjectHeader />
+
+	<main
+		id="contenido"
+		class="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-section px-gutter-md py-section lg:px-gutter-xl"
+	>
+		<!-- Case header -->
+		<section class="flex flex-col gap-gutter-lg">
+			<div class="flex flex-col gap-gutter-sm">
+				<div class="flex flex-wrap items-center gap-gutter-sm">
+					<Badge label={detail.badge} tone="accent" />
+					<span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+						{detail.location}
+					</span>
+				</div>
+				<h1
+					class="text-balance font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface lg:text-display-lg"
+				>
+					{project.title}
+				</h1>
+				<p
+					class="max-w-prose text-pretty font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant"
+				>
+					{detail.longDescription}
+				</p>
+			</div>
+
+			<div
+				class="grid grid-cols-1 gap-gutter-md rounded-lg border border-light-surface-container-lowest bg-light-surface-container-lowest/75 p-gutter-lg shadow-sm ring-1 ring-light-outline-variant/50 backdrop-blur-md dark:border-dark-outline-variant/60 dark:bg-dark-surface-container-low/75 dark:ring-dark-outline-variant/30 md:grid-cols-3"
+			>
+				{
+					detail.metrics.map((metric, index) => (
+						<div
+							class:list={[
+								'flex flex-col gap-gutter-xs',
+								index > 0 &&
+									'md:border-l md:border-light-outline-variant/60 md:pl-gutter-lg md:dark:border-dark-outline-variant/60',
+							]}
+						>
+							<span class="font-headline text-headline-lg-mobile text-light-on-surface tabular-nums dark:text-dark-on-surface lg:text-headline-lg">
+								{metric.value}
+							</span>
+							<span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+								{metric.label}
+							</span>
+						</div>
+					))
+				}
+			</div>
+
+			{
+				project.image && (
+					<div class="rounded-xl border border-light-surface-container-lowest bg-light-surface-container-lowest/75 p-gutter-md shadow-sm ring-1 ring-light-outline-variant/50 backdrop-blur-md dark:border-dark-outline-variant/60 dark:bg-dark-surface-container-low/75 dark:ring-dark-outline-variant/30">
+						<Image
+							src={project.image}
+							alt={project.imageAlt ?? project.title}
+							widths={[640, 960, 1280]}
+							sizes="(min-width: 1024px) 960px, 100vw"
+							class="h-72 w-full rounded-lg border border-light-outline-variant/50 object-cover dark:border-dark-outline-variant/50 lg:h-96"
+							loading="eager"
+							decoding="async"
+						/>
+					</div>
+				)
+			}
+		</section>
+
+		<!-- Problem & solution -->
+		<section class="grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-2">
+			<GlassCard as="article" class="flex h-full flex-col gap-gutter-md p-gutter-lg">
+				<div class="flex items-center gap-gutter-sm text-light-on-secondary-container dark:text-dark-secondary">
+					<span class="material-symbols-outlined text-title-lg" aria-hidden="true">error_outline</span>
+					<h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+						El problema inicial
+					</h2>
+				</div>
+				<p class="text-pretty font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+					{detail.problem}
+				</p>
+			</GlassCard>
+
+			<GlassCard as="article" class="flex h-full flex-col gap-gutter-md p-gutter-lg">
+				<div class="flex items-center gap-gutter-sm text-light-primary dark:text-dark-primary">
+					<span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+					<h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+						La solución implementada
+					</h2>
+				</div>
+				<p class="text-pretty font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+					{detail.solution}
+				</p>
+			</GlassCard>
+		</section>
+
+		<!-- Modules -->
+		<GlassCard as="section" class="flex flex-col gap-gutter-lg p-gutter-xl">
+			<h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+				{detail.modulesTitle}
+			</h2>
+			<div class="grid grid-cols-1 gap-gutter-md md:grid-cols-2">
+				{
+					detail.modules.map((module) => (
+						<div class="flex items-start gap-gutter-sm rounded-[8px] border border-light-outline-variant/40 bg-light-surface-container-low/70 p-gutter-md dark:border-dark-outline-variant/40 dark:bg-dark-surface-container/70">
+							<span
+								class="material-symbols-outlined shrink-0 text-title-lg text-light-primary dark:text-dark-primary"
+								aria-hidden="true"
+							>
+								{module.icon}
+							</span>
+							<div class="flex flex-col gap-gutter-xs">
+								<span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+									{module.title}
+								</span>
+								<span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+									{module.description}
+								</span>
+							</div>
+						</div>
+					))
+				}
+			</div>
+		</GlassCard>
+
+		<!-- CTA -->
+		<section
+			id="cotizar"
+			class="flex flex-col justify-between gap-gutter-lg rounded-xl border border-light-surface-container-lowest bg-light-surface-container-lowest/80 p-gutter-xl shadow-sm ring-1 ring-light-outline-variant/60 backdrop-blur-lg dark:border-dark-outline-variant/60 dark:bg-dark-surface-container-low/80 dark:ring-dark-outline-variant/30 md:flex-row md:items-center"
+		>
+			<div class="flex flex-col gap-gutter-xs">
+				<h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+					{detail.ctaTitle}
+				</h2>
+				<p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+					{detail.ctaDescription}
+				</p>
+			</div>
+			<Button href={`mailto:${profile.email}`} class="shrink-0">Solicitar presupuesto</Button>
+		</section>
+	</main>
+
+	<SiteFooter />
+</Layout>

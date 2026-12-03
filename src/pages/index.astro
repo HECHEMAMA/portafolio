@@ -1,204 +1,349 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Button from '../components/Button.astro';
 import GlassCard from '../components/GlassCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
-import Tag from '../components/Tag.astro';
+import ServiceCard from '../components/ServiceCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import projectClinico from '../assets/sistema-gestion-procesos-clinicos.jpeg';
-
-const profile = {
-	name: 'Jeremmy F. Gonzalez',
-	role: 'Desarrollador de software',
-	meta: 'Estudiante de Ingeniería Informática (último año) · Venezuela (UTC-4)',
-	bio: 'Técnico Superior en Informática. Desarrollo aplicaciones web con PHP y Laravel, sistemas con Python e IA, y tiendas en línea con WordPress. Busco trabajo remoto, de medio tiempo y por tareas.',
-	email: 'jeremmy.gonzalez.dev@gmail.com',
-	linkedin: 'https://www.linkedin.com/in/jeremmy-gonzalez-estrada-b8b8ba284/',
-	github: 'https://github.com/HECHEMAMA',
-	githubUser: 'HECHEMAMA',
-	avatar: 'https://github.com/HECHEMAMA.png?size=240',
-};
-
-const techGroups = [
-	{ title: 'Lenguajes', items: ['PHP (nivel alto)', 'Python'] },
-	{ title: 'Frameworks y CMS', items: ['Laravel', 'WordPress', 'WooCommerce'] },
-	{ title: 'Bases de datos', items: ['MySQL', 'PostgreSQL'] },
-	{ title: 'Herramientas', items: ['Git', 'GitHub', 'Docker', 'PNPM'] },
-];
-
-const projects = [
-	{
-		title: 'Sistema de Gestión de Procesos Clínicos',
-		context: 'Servicio de Dermatología, Ciudad Hospitalaria Enrique Tejera · Trabajo en equipo de 3 personas',
-		description:
-			'Aplicación web que digitaliza las historias clínicas que antes se llevaban en papel, reduciendo el tiempo de búsqueda y el costo de crear una historia por paciente.',
-		stack: ['Laravel', 'Docker', 'MySQL'],
-		repoUrl: '[enlace al repositorio]',
-		image: projectClinico,
-		imageAlt: 'Vista del sistema de gestión de procesos clínicos',
-	},
-	{
-		title: 'Sistema de análisis de lesiones dermatológicas',
-		context: 'Proyecto individual',
-		description:
-			'Sistema que apoya al especialista a llegar a una conclusión mediante un modelo de IA preentrenado.',
-		stack: ['Python', 'PostgreSQL'],
-		repoUrl: '[enlace al repositorio]',
-	},
-];
+import ContactForm from '../components/ContactForm.astro';
+import {
+	profile,
+	heroStats,
+	heroSkills,
+	services,
+	projects,
+	techGroups,
+	aiMethod,
+	education,
+	faqs,
+} from '../data/content';
 ---
 
-<Layout>
-	<main class="page container">
-		<header id="inicio" class="hero glass">
-			<img
-				class="avatar reveal"
-				style="--reveal-delay: 0ms;"
-				src={profile.avatar}
-				alt={`Foto de perfil de ${profile.name}`}
-				width="88"
-				height="88"
-				loading="eager"
-				decoding="async"
-				fetchpriority="high"
-				data-github-user={profile.githubUser}
-				data-avatar-size="240"
-			/>
-			<div class="hero-top reveal" style="--reveal-delay: 100ms;">
-				<p class="eyebrow">{profile.role}</p>
-				<h1>{profile.name}</h1>
-				<p class="meta">{profile.meta}</p>
-			</div>
-			<p class="status-pill reveal" style="--reveal-delay: 200ms;" aria-label="Disponibilidad actual">
-				<span class="dot" aria-hidden="true"></span>
-				<span>Disponible para remoto, medio tiempo y proyectos</span>
-			</p>
-			<p class="bio reveal" style="--reveal-delay: 300ms;">{profile.bio}</p>
-			<div class="hero-actions reveal" style="--reveal-delay: 400ms;" aria-label="Acciones principales">
-				<a class="button button-primary" href={`mailto:${profile.email}`}>
-					<svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
-						<path d="M3.5 5.5h13v9h-13z" stroke="currentColor" stroke-width="1.5" rx="2" />
-						<path d="M4 6l6 5 6-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-					</svg>
-					<span>Correo</span>
-				</a>
-				<a class="button" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-					<svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
-						<path d="M6 8v6M6 6.2a.2.2 0 1 0 0-.4.2.2 0 0 0 0 .4ZM9 14V8m0 2.2c0-1.4 1-2.2 2.3-2.2S14 8.8 14 10.2V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-						<rect x="3.5" y="3.5" width="13" height="13" rx="3" stroke="currentColor" stroke-width="1.5" />
-					</svg>
-					<span>LinkedIn</span>
-				</a>
-				<a class="button" href={profile.github} target="_blank" rel="noopener noreferrer">
-					<svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
-						<path d="M7.5 15.5c-3 .8-3-1.7-4.2-2m8.4 4v-2.2c0-.6.1-.9-.3-1.3 2.3-.3 4.6-1.1 4.6-5 0-1.1-.4-2-1-2.7.1-.3.4-1.3-.1-2.7 0 0-.8-.3-2.8 1a9.5 9.5 0 0 0-5 0c-2-1.3-2.8-1-2.8-1-.5 1.4-.2 2.4-.1 2.7-.6.7-1 1.6-1 2.7 0 3.9 2.3 4.7 4.6 5-.3.3-.4.8-.4 1.3v2.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
-					</svg>
-					<span>GitHub</span>
-				</a>
-			</div>
-			<nav class="quick-nav reveal" style="--reveal-delay: 500ms;" aria-label="Secciones del portafolio">
-				<a href="#tecnologias">Tecnologías</a>
-				<a href="#ia">IA</a>
-				<a href="#proyectos">Proyectos</a>
-				<a href="#experiencia">Freelance</a>
-				<a href="#formacion">Educación</a>
-				<a href="#contacto">Contacto</a>
-			</nav>
-		</header>
+<Layout description="Portafolio de Jeremmy F. Gonzalez, desarrollador de software en Venezuela. PHP, Laravel, Python, IA, WordPress y proyectos destacados.">
+	<SiteHeader />
 
-		<section id="tecnologias" class="section reveal" style="--reveal-delay: 0ms;">
-			<SectionHeading title="Tecnologías" subtitle="Herramientas y lenguajes con los que construyo soluciones." />
-			<GlassCard class="content-card">
-				<div class="tech-grid">
-					{techGroups.map((group) => (
-						<div class="tech-group">
-							<h3>{group.title}</h3>
-							<div class="tags">
-								{group.items.map((item) => <Tag label={item} />)}
+	<main id="contenido" class="flex-1">
+		<!-- Hero -->
+		<section class="mx-auto max-w-6xl px-gutter-md pt-section pb-section-lg lg:px-gutter-xl">
+			<div class="grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12">
+				<div class="flex flex-col gap-gutter-lg lg:col-span-7">
+					<div
+						class="inline-flex self-start items-center gap-gutter-sm rounded-full border border-light-outline-variant/60 bg-light-surface-container-lowest/75 px-gutter-md py-gutter-xs shadow-sm backdrop-blur-md dark:border-dark-outline-variant/60 dark:bg-dark-surface-container-low/75"
+					>
+						<span
+							class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary"
+							aria-hidden="true">schedule</span
+						>
+						<span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+							{profile.availability}
+						</span>
+					</div>
+
+					<div class="flex flex-col gap-gutter-md">
+						<h1
+							class="text-balance font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface lg:text-display-lg"
+						>
+							Desarrollo web, sistemas con IA y tiendas listas para vender.
+						</h1>
+						<p
+							class="max-w-prose text-pretty font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant"
+						>
+							{profile.bio}
+						</p>
+					</div>
+
+					<div class="flex flex-wrap items-center gap-gutter-md">
+						<Button href="#contacto">Solicitar presupuesto</Button>
+						<Button href="#proyectos" variant="secondary">Explorar proyectos</Button>
+					</div>
+
+					<div
+						class="grid grid-cols-2 gap-gutter-md rounded-lg border border-light-outline-variant/60 bg-light-surface-container-lowest/70 p-gutter-md shadow-sm backdrop-blur-md dark:border-dark-outline-variant/60 dark:bg-dark-surface-container-low/70 sm:grid-cols-3"
+					>
+						{
+							heroStats.map((stat, index) => (
+								<div
+									class:list={[
+										'flex flex-col gap-gutter-xs',
+										index === 1 &&
+											'border-l border-light-outline-variant/60 pl-gutter-md dark:border-dark-outline-variant/60',
+										index === 2 &&
+											'col-span-2 border-t border-light-outline-variant/60 pt-gutter-sm dark:border-dark-outline-variant/60 sm:col-span-1 sm:border-l sm:border-t-0 sm:pl-gutter-md sm:pt-0',
+									]}
+								>
+									<span class="font-headline text-title-lg text-light-on-surface tabular-nums dark:text-dark-on-surface sm:text-headline-md">
+										{stat.value}
+									</span>
+									<span class="font-body text-[12px] leading-4 text-light-on-surface-variant dark:text-dark-on-surface-variant sm:text-body-sm">
+										{stat.label}
+									</span>
+								</div>
+							))
+						}
+					</div>
+				</div>
+
+				<div class="lg:col-span-5">
+					<GlassCard
+						variant="strong"
+						class="flex flex-col gap-gutter-lg rounded-xl p-gutter-lg shadow-sm backdrop-blur-lg"
+					>
+						<div class="flex items-center gap-gutter-md">
+							<img
+								src={profile.avatar}
+								alt={`Retrato de ${profile.name}`}
+								width="80"
+								height="80"
+								loading="eager"
+								decoding="async"
+								fetchpriority="high"
+								data-github-user={profile.githubUser}
+								data-avatar-size="240"
+								class="h-20 w-20 shrink-0 rounded-lg border border-light-outline-variant/60 object-cover dark:border-dark-outline-variant/60"
+							/>
+							<div class="flex flex-col gap-gutter-xs">
+								<span class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+									{profile.name}
+								</span>
+								<span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+									{profile.educationShort}
+								</span>
+								<span
+									class="self-start rounded-sm bg-accent-soft px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container"
+								>
+									{profile.languages}
+								</span>
 							</div>
 						</div>
+
+						<div
+							class="flex flex-col gap-gutter-sm border-t border-light-outline-variant/50 pt-gutter-md dark:border-dark-outline-variant/50"
+						>
+							{
+								heroSkills.map((skill) => (
+									<div class="flex items-center justify-between gap-gutter-sm rounded-[8px] border border-light-outline-variant/40 bg-light-surface-container-low/70 p-gutter-sm dark:border-dark-outline-variant/40 dark:bg-dark-surface-container/70">
+										<div class="flex items-center gap-gutter-sm">
+											<span
+												class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary"
+												aria-hidden="true"
+											>
+												{skill.icon}
+											</span>
+											<span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+												{skill.title}
+											</span>
+										</div>
+										<span class="shrink-0 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+											{skill.meta}
+										</span>
+									</div>
+								))
+							}
+						</div>
+
+						<div
+							class="flex flex-wrap items-center gap-gutter-md border-t border-light-outline-variant/50 pt-gutter-md dark:border-dark-outline-variant/50"
+						>
+							<a
+								href={profile.github}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant transition-colors duration-state-change hover:text-light-primary dark:text-dark-on-surface-variant dark:hover:text-dark-primary"
+							>
+								<span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+								GitHub
+							</a>
+							<a
+								href={profile.linkedin}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant transition-colors duration-state-change hover:text-light-primary dark:text-dark-on-surface-variant dark:hover:text-dark-primary"
+							>
+								<span class="material-symbols-outlined text-title-md" aria-hidden="true">work</span>
+								LinkedIn
+							</a>
+							<a
+								href={`mailto:${profile.email}`}
+								class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant transition-colors duration-state-change hover:text-light-primary dark:text-dark-on-surface-variant dark:hover:text-dark-primary"
+							>
+								<span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+								Correo
+							</a>
+						</div>
+					</GlassCard>
+				</div>
+			</div>
+		</section>
+
+		<!-- Services -->
+		<section id="servicios" class="mx-auto max-w-6xl px-gutter-md py-section lg:px-gutter-xl">
+			<div class="flex flex-col gap-gutter-lg">
+				<SectionHeading
+					title="Qué puedo construir para ti"
+					description="Soluciones claras para emprendedores, prestadores de servicios y comercios, con código mantenible y entregas por tareas o proyecto completo."
+				/>
+				<div class="grid grid-cols-1 items-stretch gap-gutter-md md:grid-cols-2 lg:grid-cols-4">
+					{services.map((service) => <ServiceCard service={service} />)}
+				</div>
+			</div>
+		</section>
+
+		<!-- Projects -->
+		<section id="proyectos" class="mx-auto max-w-6xl px-gutter-md py-section lg:px-gutter-xl">
+			<div class="flex flex-col gap-gutter-lg">
+				<div class="flex flex-col justify-between gap-gutter-md md:flex-row md:items-end">
+					<SectionHeading
+						title="Proyectos destacados"
+						description="Sistemas clínicos, análisis con IA y tiendas en producción para clientes reales."
+					/>
+					<div class="flex flex-wrap gap-gutter-sm" aria-label="Categorías de proyectos">
+						{
+							[...new Set(projects.map((project) => project.categoryLabel))].map((label) => (
+								<span class="rounded-sm border border-light-outline-variant/60 bg-light-surface-container-lowest/75 px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant backdrop-blur-md dark:border-dark-outline-variant/60 dark:bg-dark-surface-container-low/75 dark:text-dark-on-surface-variant">
+									{label}
+								</span>
+							))
+						}
+					</div>
+				</div>
+				<div class="grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-2">
+					{projects.map((project, index) => (
+						<ProjectCard
+							project={project}
+							class:list={[index === projects.length - 1 && 'md:col-span-2']}
+						/>
 					))}
 				</div>
-			</GlassCard>
-		</section>
-
-		<section id="ia" class="section reveal" style="--reveal-delay: 0ms;">
-			<SectionHeading title="Desarrollo con IA" subtitle="Aceleración con criterio y supervisión." />
-			<GlassCard class="content-card highlight-card">
-				<p class="lead-text">
-					Antes de empezar un proyecto defino reglas y <em>skills</em> para la IA, y superviso todo lo que
-					genera de acuerdo con ellas. La IA acelera el trabajo; la revisión y las decisiones son mías.
-				</p>
-			</GlassCard>
-		</section>
-
-		<section id="proyectos" class="section reveal" style="--reveal-delay: 0ms;">
-			<SectionHeading title="Proyectos destacados" subtitle="Trabajo aplicado en contextos reales." />
-			<!-- Reemplazar aquí los enlaces de repositorios de proyectos y el enlace del portafolio cuando estén disponibles -->
-			<div class="projects-list">
-				{projects.map((project, index) => (
-					<ProjectCard {...project} class="reveal" style={`--reveal-delay: ${index * 100}ms;`} />
-				))}
 			</div>
 		</section>
 
-		<section id="experiencia" class="section reveal" style="--reveal-delay: 0ms;">
-			<SectionHeading title="Experiencia freelance" />
-			<GlassCard class="content-card highlight-card">
-				<p class="lead-text">Creación de unas 5 tiendas en línea con WordPress y WooCommerce, trabajando de forma independiente.</p>
-			</GlassCard>
-		</section>
-
-		<section id="formacion" class="section reveal" style="--reveal-delay: 0ms;">
-			<SectionHeading title="Educación e idiomas" />
-			<div class="split-grid">
-				<GlassCard class="content-card info-card">
-					<h3>Educación</h3>
-					<ul class="clean-list">
-						<li><strong>Ingeniería Informática</strong><span class="muted">En curso, un año para graduarme</span></li>
-						<li><strong>Técnico Superior en Informática</strong><span class="muted">Graduado</span></li>
-					</ul>
+		<!-- Tech, AI & Education -->
+		<section id="tecnologias" class="mx-auto max-w-6xl px-gutter-md py-section lg:px-gutter-xl">
+			<div class="grid grid-cols-1 items-stretch gap-gutter-lg lg:grid-cols-12">
+				<GlassCard class="flex flex-col gap-gutter-md p-gutter-xl lg:col-span-7">
+					<h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+						Tecnologías y método con IA
+					</h2>
+					<div class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
+						{
+							techGroups.map((group) => (
+								<div class="flex flex-col gap-gutter-xs">
+									<span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+										{group.title}
+									</span>
+									<span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+										{group.description}
+									</span>
+								</div>
+							))
+						}
+					</div>
+					<div class="flex flex-col gap-gutter-xs border-t border-light-outline-variant/50 pt-gutter-md dark:border-dark-outline-variant/50">
+						<span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+							{aiMethod.title}
+						</span>
+						<p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+							{aiMethod.description}
+						</p>
+					</div>
 				</GlassCard>
-				<GlassCard class="content-card info-card">
-					<h3>Idiomas</h3>
-					<ul class="clean-list">
-						<li><strong>Español</strong><span class="muted">Nativo</span></li>
-						<li><strong>Inglés</strong><span class="muted">Básico escrito, lectura de documentación técnica</span></li>
-					</ul>
+
+				<GlassCard class="flex flex-col justify-between gap-gutter-md p-gutter-xl lg:col-span-5">
+					<div class="flex flex-col gap-gutter-md">
+						<h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+							Formación y enlaces
+						</h2>
+						<div class="flex flex-col gap-gutter-sm">
+							{
+								education.map((item, index) => (
+									<div
+										class:list={[
+											'flex flex-col gap-gutter-xs',
+											index > 0 &&
+												'border-t border-light-outline-variant/50 pt-gutter-sm dark:border-dark-outline-variant/50',
+										]}
+									>
+										<span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+											{item.title}
+										</span>
+										<span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+											{item.detail}
+										</span>
+									</div>
+								))
+							}
+						</div>
+					</div>
+
+					<div class="flex flex-wrap gap-gutter-sm border-t border-light-outline-variant/50 pt-gutter-md dark:border-dark-outline-variant/50">
+						<a
+							href={profile.github}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="inline-flex items-center gap-gutter-xs rounded-sm border border-light-outline-variant/60 bg-light-surface-container-low/80 px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface transition-colors duration-state-change hover:border-light-primary dark:border-dark-outline-variant/60 dark:bg-dark-surface-container/80 dark:text-dark-on-surface dark:hover:border-dark-primary"
+						>
+							GitHub · {profile.githubUser}
+						</a>
+						<a
+							href={profile.linkedin}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="inline-flex items-center gap-gutter-xs rounded-sm border border-light-outline-variant/60 bg-light-surface-container-low/80 px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface transition-colors duration-state-change hover:border-light-primary dark:border-dark-outline-variant/60 dark:bg-dark-surface-container/80 dark:text-dark-on-surface dark:hover:border-dark-primary"
+						>
+							LinkedIn
+						</a>
+					</div>
 				</GlassCard>
 			</div>
 		</section>
 
-		<section id="contacto" class="section reveal" style="--reveal-delay: 0ms;">
-			<SectionHeading title="Contacto y disponibilidad" subtitle="Abierto a colaborar en remoto." />
-			<GlassCard class="content-card contact-card">
-				<ul class="contact-list">
-					<li>
-						<span class="label">Correo</span>
-						<a href={`mailto:${profile.email}`}>{profile.email}</a>
-					</li>
-					<li>
-						<span class="label">LinkedIn</span>
-						<a href={profile.linkedin} target="_blank" rel="noopener noreferrer">Jeremmy González</a>
-					</li>
-					<li>
-						<span class="label">GitHub</span>
-						<a href={profile.github} target="_blank" rel="noopener noreferrer">HECHEMAMA</a>
-					</li>
-					<li>
-						<span class="label">Disponibilidad</span>
-						<span>Medio tiempo, trabajo por tareas o proyectos, horario flexible incluyendo noches.</span>
-					</li>
-				</ul>
-			</GlassCard>
+		<!-- FAQ -->
+		<section id="faq" class="mx-auto max-w-4xl px-gutter-md py-section lg:px-gutter-xl">
+			<div class="flex flex-col gap-gutter-lg">
+				<SectionHeading
+					title="Preguntas frecuentes"
+					description="Respuestas claras sobre formas de pago, disponibilidad y cómo trabajamos."
+				/>
+				<div class="flex flex-col gap-gutter-sm">
+					{
+						faqs.map((faq, index) => (
+							<GlassCard
+								as="details"
+								open={index === 0}
+								class="group p-gutter-lg"
+							>
+								<summary class="flex cursor-pointer list-none items-center justify-between gap-gutter-md">
+									<span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+										{faq.question}
+									</span>
+									<span
+										class="material-symbols-outlined shrink-0 text-title-lg text-light-primary transition-transform duration-state-change group-open:rotate-180 dark:text-dark-primary"
+										aria-hidden="true"
+									>
+										expand_more
+									</span>
+								</summary>
+								<p class="pt-gutter-md text-pretty font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+									{faq.answer}
+								</p>
+							</GlassCard>
+						))
+					}
+				</div>
+			</div>
 		</section>
 
-		<footer class="footer muted reveal" style="--reveal-delay: 0ms;">
-			<p>© {new Date().getFullYear()} {profile.name}</p>
-		</footer>
+		<!-- Contact -->
+		<section id="contacto" class="mx-auto max-w-4xl px-gutter-md pb-section-lg pt-gutter-lg lg:px-gutter-xl">
+			<ContactForm />
+		</section>
 	</main>
 
+	<SiteFooter />
+
 	<script is:inline>
-		document.documentElement.classList.add('js');
 		(() => {
 			const avatar = document.querySelector('img[data-github-user]');
 			if (avatar) {
@@ -216,389 +361,6 @@ const projects = [
 					})
 					.catch(() => {});
 			}
-
-			const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-			const reveals = Array.from(document.querySelectorAll('.reveal'));
-			const sections = document.querySelectorAll('main section[id]');
-			const navLinks = document.querySelectorAll('.quick-nav a[href^="#"]');
-
-			const show = (el) => el.classList.add('is-visible');
-
-			if (reduce || !('IntersectionObserver' in window)) {
-				reveals.forEach(show);
-			} else {
-				const revealObserver = new IntersectionObserver(
-					(entries) => {
-						entries.forEach((entry) => {
-							if (entry.isIntersecting) {
-								show(entry.target);
-								revealObserver.unobserve(entry.target);
-							}
-						});
-					},
-					{ threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-				);
-				reveals.forEach((el) => revealObserver.observe(el));
-				window.requestAnimationFrame(() => {
-					reveals.forEach((el) => {
-						const r = el.getBoundingClientRect();
-						if (r.top < window.innerHeight * 0.92) show(el);
-					});
-				});
-			}
-
-			if ('IntersectionObserver' in window && sections.length && navLinks.length) {
-				const setActive = (id) => {
-					navLinks.forEach((link) => {
-						const active = link.getAttribute('href') === `#${id}`;
-						link.classList.toggle('active', active);
-						if (active) link.setAttribute('aria-current', 'true');
-						else link.removeAttribute('aria-current');
-					});
-				};
-
-				const sectionObserver = new IntersectionObserver(
-					(entries) => {
-						entries.forEach((entry) => {
-							if (entry.isIntersecting) setActive(entry.target.id);
-						});
-					},
-					{ rootMargin: '-30% 0px -55% 0px', threshold: 0.01 }
-				);
-				sections.forEach((section) => sectionObserver.observe(section));
-			}
 		})();
 	</script>
 </Layout>
-
-<style>
-	.page {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: var(--space-6);
-		padding-block: 2.5rem 4rem;
-	}
-
-	.hero {
-		position: relative;
-		width: 100%;
-		padding: 4.75rem 1.5rem 1.75rem;
-		text-align: left;
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.9rem;
-		overflow: hidden;
-		isolation: isolate;
-	}
-
-	.hero::after {
-		content: "";
-		position: absolute;
-		width: 26rem;
-		height: 16rem;
-		top: -6rem;
-		left: 50%;
-		transform: translateX(-50%);
-		background: radial-gradient(circle, rgba(110, 231, 255, 0.22) 0%, rgba(139, 92, 246, 0.12) 35%, transparent 70%);
-		filter: blur(20px);
-		z-index: -1;
-		pointer-events: none;
-	}
-
-	.avatar {
-		width: 9.75rem;
-		height: 9.75rem;
-		border-radius: 100px;
-		object-fit: cover;
-		display: block;
-		border: 1px solid rgba(255, 255, 255, 0.35);
-		box-shadow:
-			0 12px 30px rgba(110, 231, 255, 0.18),
-			0 0 0 6px rgba(255, 255, 255, 0.04);
-		margin-bottom: 0.15rem;
-		background: rgba(255, 255, 255, 0.06);
-	}
-
-	.hero-top {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.35rem;
-	}
-
-	.eyebrow {
-		margin: 0;
-		color: var(--color-accent);
-		font-weight: 600;
-		letter-spacing: 0.03em;
-		font-size: 0.98rem;
-	}
-
-	.hero h1 {
-		margin-bottom: 0;
-	}
-
-	.meta {
-		margin: 0;
-		color: var(--color-text-muted);
-		font-size: 0.98rem;
-		max-width: 34ch;
-	}
-
-	.status-pill {
-		position: absolute;
-		top: 1rem;
-		right: 1rem;
-		z-index: 2;
-		margin: 0;
-		display: inline-flex;
-		align-items: flex-start;
-		flex-wrap: wrap;
-		gap: 0.55rem;
-		padding: 0.5rem 0.85rem;
-		max-width: min(18rem, calc(100% - 2rem));
-		border-radius: 18px;
-		border: 1px solid rgba(110, 231, 255, 0.28);
-		background: rgba(110, 231, 255, 0.12);
-		backdrop-filter: blur(14px) saturate(140%);
-		-webkit-backdrop-filter: blur(14px) saturate(140%);
-		box-shadow: 0 10px 30px rgba(2, 6, 23, 0.25);
-		color: #dffaff;
-		font-size: 0.88rem;
-		font-weight: 500;
-		line-height: 1.4;
-		text-align: left;
-	}
-
-	.dot {
-		width: 0.55rem;
-		height: 0.55rem;
-		margin-top: 0.32rem;
-		border-radius: 50%;
-		background: #34d399;
-		box-shadow: 0 0 0 5px rgba(52, 211, 153, 0.15);
-		flex-shrink: 0;
-	}
-
-	.bio {
-		max-width: 60ch;
-		margin: 0.2rem 0 0.35rem;
-		font-size: 1.04rem;
-		color: var(--color-text);
-		text-align: left;
-	}
-
-	.hero-actions {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: flex-start;
-		gap: 0.7rem;
-		margin-top: 0.15rem;
-	}
-
-	.btn-icon {
-		width: 1rem;
-		height: 1rem;
-		flex-shrink: 0;
-	}
-
-	.quick-nav {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: flex-start;
-		gap: 0.55rem;
-		margin-top: 0.5rem;
-	}
-
-	.quick-nav a {
-		color: var(--color-text-muted);
-		text-decoration: none;
-		font-size: 0.93rem;
-		padding: 0.45rem 0.75rem;
-		border-radius: 999px;
-		border: 1px solid rgba(255, 255, 255, 0.1);
-		background: rgba(255, 255, 255, 0.03);
-		transition: transform 0.25s ease, opacity 0.25s ease;
-	}
-
-	.quick-nav a:hover {
-		color: var(--color-heading);
-		border-color: rgba(255, 255, 255, 0.22);
-		background: rgba(255, 255, 255, 0.08);
-		transform: translateY(-1px);
-	}
-
-	.quick-nav a.active {
-		color: var(--color-heading);
-		border-color: rgba(110, 231, 255, 0.45);
-		background: rgba(110, 231, 255, 0.14);
-	}
-
-	.quick-nav a:active {
-		transform: translateY(0);
-	}
-
-	.section {
-		width: 100%;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.3rem;
-		scroll-margin-top: 2rem;
-	}
-
-	.content-card {
-		width: 100%;
-	}
-
-	.highlight-card {
-		text-align: left;
-	}
-
-	.lead-text {
-		margin: 0;
-		max-width: 62ch;
-		font-size: 1.03rem;
-		color: var(--color-text);
-	}
-
-	.tech-grid {
-		display: grid;
-		gap: 1.2rem;
-	}
-
-	.tech-group h3 {
-		text-align: left;
-		margin-bottom: 0.65rem;
-		font-size: 0.98rem;
-		color: var(--color-text-muted);
-		font-weight: 600;
-		letter-spacing: 0.01em;
-	}
-
-	.tags {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: flex-start;
-		gap: 0.5rem;
-	}
-
-	.projects-list {
-		width: 100%;
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-	}
-
-	.split-grid {
-		width: 100%;
-		display: grid;
-		gap: 1rem;
-	}
-
-	.info-card h3 {
-		text-align: left;
-		margin-bottom: 0.8rem;
-	}
-
-	.clean-list {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-		display: grid;
-		gap: 0.85rem;
-	}
-
-	.clean-list li {
-		color: var(--color-text);
-		display: grid;
-		gap: 0.15rem;
-		text-align: left;
-	}
-
-	.clean-list strong {
-		color: var(--color-heading);
-		font-weight: 600;
-	}
-
-	.contact-card {
-		padding-block: 1.4rem;
-	}
-
-	.contact-list {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-		display: grid;
-		gap: 1rem;
-	}
-
-	.contact-list li {
-		display: grid;
-		gap: 0.2rem;
-		text-align: left;
-	}
-
-	.label {
-		font-family: 'Space Grotesk', system-ui, sans-serif;
-		font-size: 0.82rem;
-		text-transform: uppercase;
-		letter-spacing: 0.09em;
-		color: var(--color-text-muted);
-	}
-
-	.footer {
-		margin-top: 0.25rem;
-		font-size: 0.93rem;
-		text-align: left;
-		align-self: flex-start;
-		width: 100%;
-	}
-
-	.footer p {
-		margin: 0;
-		color: var(--color-text-muted);
-	}
-
-	@media (min-width: 768px) {
-		.page {
-			padding-top: 3.5rem;
-			gap: var(--space-7);
-		}
-		.hero {
-			padding: 4.75rem 2.5rem 2.25rem;
-			gap: 1rem;
-		}
-		.avatar {
-			width: 7.25rem;
-			height: 7.25rem;
-		}
-		.bio {
-			font-size: 1.08rem;
-		}
-		.tech-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: 1.5rem 1.25rem;
-		}
-		.split-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-		.contact-list li {
-			grid-template-columns: 9.5rem 1fr;
-			align-items: baseline;
-			text-align: left;
-			gap: 1rem;
-		}
-		.label {
-			text-align: left;
-		}
-	}
-
-	@media (max-width: 380px) {
-		.hero-actions .button {
-			width: 100%;
-		}
-	}
-</style>

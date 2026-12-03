@@ -1,46 +1,26 @@
 ---
 interface Props {
-	as?: 'section' | 'div' | 'article' | 'header';
+	as?: 'div' | 'article' | 'section' | 'aside';
+	variant?: 'default' | 'strong';
 	class?: string;
-	id?: string;
-	padding?: 'md' | 'lg';
 	[key: string]: any;
 }
 
-const { as: Tag = 'section', class: className = '', id, padding = 'lg', ...rest } = Astro.props;
+const { as: Tag = 'div', variant = 'default', class: className = '', ...rest } = Astro.props;
+
+const variants = {
+	default: 'bg-light-surface-container-lowest/75 dark:bg-dark-surface-container-low/75',
+	strong: 'bg-light-surface-container-lowest/85 dark:bg-dark-surface-container-low/85',
+};
 ---
 
-<Tag id={id} class:list={['glass', 'glass-card', `pad-${padding}`, className]} {...rest}>
+<Tag
+	class:list={[
+		'backdrop-blur-md border border-light-surface-container-lowest ring-1 ring-light-outline-variant/50 shadow-sm dark:border-dark-outline-variant/60 dark:ring-dark-outline-variant/30 rounded-lg',
+		variants[variant],
+		className,
+	]}
+	{...rest}
+>
 	<slot />
 </Tag>
-
-<style>
-	.glass-card {
-		width: 100%;
-		transition: transform 0.3s ease;
-	}
-	.glass-card:hover,
-	.glass-card:focus-within {
-		transform: translateY(-2px);
-	}
-	.pad-md {
-		padding: 1.25rem;
-	}
-	.pad-lg {
-		padding: 1.75rem;
-	}
-	@media (min-width: 768px) {
-		.pad-lg {
-			padding: 2rem;
-		}
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.glass-card {
-			transition: none;
-		}
-		.glass-card:hover,
-		.glass-card:focus-within {
-			transform: none;
-		}
-	}
-</style>

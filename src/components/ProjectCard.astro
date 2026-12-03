@@ -1,168 +1,105 @@
 ---
-import Tag from './Tag.astro';
+import { Image } from 'astro:assets';
+import GlassCard from './GlassCard.astro';
+import Badge from './Badge.astro';
+import type { Project } from '../data/content';
 
 interface Props {
-	title: string;
-	context: string;
-	description: string;
-	stack: string[];
-	repoUrl?: string;
-	image?: { src: string; width?: number; height?: number };
-	imageAlt?: string;
+	project: Project;
 	class?: string;
-	[key: string]: any;
 }
 
-const { title, context, description, stack, repoUrl, image, imageAlt = '', class: className = '', ...rest } = Astro.props;
-const hasRealRepo = repoUrl && repoUrl.startsWith('http');
+const { project, class: className = '' } = Astro.props;
+const hasDetail = Boolean(project.detail);
 ---
 
-<article class:list={['project', 'glass', className]} {...rest}>
-	{image && (
-		<div class="project-media">
-			<img src={image.src} alt={imageAlt} width={image.width} height={image.height} loading="lazy" decoding="async" />
-		</div>
-	)}
-	<div class="project-body">
-		<div class="project-head">
-			<h3>{title}</h3>
-			<p class="context">{context}</p>
-		</div>
-		<p class="description">{description}</p>
-		<div class="tags" aria-label="Tecnologías del proyecto">
-			{stack.map((item) => <Tag label={item} />)}
-		</div>
-		<div class="actions">
-			{hasRealRepo ? (
-				<a class="button button-primary" href={repoUrl} target="_blank" rel="noopener noreferrer">
-					<span>Ver repositorio</span>
-					<svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
-						<path d="M5 10h10m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-					</svg>
-				</a>
+<GlassCard
+	as="article"
+	class:list={['project-card flex h-full flex-col justify-between overflow-hidden', className]}
+>
+	<div>
+		{
+			project.image ? (
+				<Image
+					src={project.image}
+					alt={project.imageAlt ?? project.title}
+					widths={[640, 960]}
+					sizes="(min-width: 768px) 50vw, 100vw"
+					class="h-52 w-full border-b border-light-outline-variant/50 object-cover dark:border-dark-outline-variant/50"
+					loading="lazy"
+					decoding="async"
+				/>
 			) : (
-				<span class="button is-disabled" aria-disabled="true">
-					<svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
-						<path d="M6 10h8M10 6v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
-					</svg>
-					<span>Repositorio próximamente</span>
-				</span>
-			)}
+				<div
+					class="relative flex h-52 w-full items-center justify-center overflow-hidden border-b border-light-outline-variant/50 bg-linear-to-br from-light-primary-container to-light-secondary-container dark:border-dark-outline-variant/50 dark:from-dark-primary-container dark:to-dark-secondary-container"
+				>
+					<span
+						class="material-symbols-outlined text-[64px] text-white/90"
+						aria-hidden="true">{project.coverIcon}</span
+					>
+					<span
+						class="absolute bottom-gutter-sm left-gutter-md font-label text-label-md text-white/80"
+					>
+						{project.categoryLabel}
+					</span>
+				</div>
+			)
+		}
+		<div class="flex flex-col gap-gutter-sm p-gutter-lg">
+			<div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+				<h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+					{project.title}
+				</h3>
+				<Badge label={project.badge} tone={project.badgeTone} />
+			</div>
+			<p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+				{project.context}
+			</p>
+			<p
+				class="text-pretty font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+			>
+				{project.description}
+			</p>
+			<div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+				{
+					project.stack.map((tech) => (
+						<span class="rounded-sm bg-light-surface-container-low px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant dark:bg-dark-surface-container dark:text-dark-on-surface-variant">
+							{tech}
+						</span>
+					))
+				}
+			</div>
 		</div>
 	</div>
-</article>
-
-<style>
-	.project {
-		padding: 1.5rem;
-		text-align: left;
-		transition: transform 0.3s ease;
-	}
-	.project::before {
-		transition: opacity 0.3s ease;
-	}
-	.project::after {
-		content: "";
-		position: absolute;
-		inset: -1px;
-		border-radius: inherit;
-		border: 1px solid rgba(110, 231, 255, 0.4);
-		opacity: 0;
-		pointer-events: none;
-		transition: opacity 0.3s ease;
-	}
-	.project:hover,
-	.project:focus-within {
-		transform: translateY(-4px);
-	}
-	.project:hover::after,
-	.project:focus-within::after {
-		opacity: 1;
-	}
-	.project-media {
-		margin-bottom: 1.1rem;
-		border-radius: 16px;
-		overflow: hidden;
-		border: 1px solid rgba(255, 255, 255, 0.14);
-		background: rgba(255, 255, 255, 0.04);
-		box-shadow: 0 8px 24px rgba(2, 6, 23, 0.25);
-	}
-	.project-media img {
-		width: 100%;
-		height: auto;
-		display: block;
-		aspect-ratio: 16 / 9;
-		object-fit: cover;
-		transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
-	}
-	.project:hover .project-media img,
-	.project:focus-within .project-media img {
-		transform: scale(1.02);
-	}
-	.project-head h3 {
-		margin-bottom: 0.3rem;
-		font-size: 1.2rem;
-	}
-	.context {
-		margin: 0 0 0.8rem;
-		color: var(--color-accent);
-		font-weight: 500;
-		font-size: 0.94rem;
-		line-height: 1.5;
-	}
-	.description {
-		margin-bottom: 1rem;
-		color: var(--color-text);
-	}
-	.tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-		margin-bottom: 1.2rem;
-	}
-	.actions {
-		display: flex;
-	}
-	.actions .button {
-		min-height: 44px;
-	}
-	.icon {
-		width: 1rem;
-		height: 1rem;
-	}
-	.is-disabled {
-		opacity: 0.72;
-		cursor: not-allowed;
-		background: rgba(255, 255, 255, 0.04);
-		border-color: rgba(255, 255, 255, 0.14);
-		color: var(--color-text-muted);
-	}
-	@media (min-width: 768px) {
-		.project {
-			padding: 1.75rem;
+	<footer
+		class="flex flex-wrap items-center justify-between gap-gutter-md border-t border-light-outline-variant/50 bg-light-surface-container-low/60 px-gutter-lg py-gutter-md dark:border-dark-outline-variant/50 dark:bg-dark-surface-container/60"
+	>
+		<span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+			{project.categoryLabel}
+		</span>
+		{
+			hasDetail ? (
+				<a
+					href={`/proyectos/${project.slug}`}
+					class="inline-flex shrink-0 items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary"
+				>
+					<span>Ver caso completo</span>
+					<span class="material-symbols-outlined text-title-md" aria-hidden="true">
+						arrow_forward
+					</span>
+				</a>
+			) : (
+				<a
+					href="#contacto"
+					data-preselect={project.preselect}
+					class="preselect-link inline-flex shrink-0 items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary"
+				>
+					<span>{project.ctaLabel}</span>
+					<span class="material-symbols-outlined text-title-md" aria-hidden="true">
+						arrow_forward
+					</span>
+				</a>
+			)
 		}
-		.project-media {
-			border-radius: 18px;
-			margin-bottom: 1.25rem;
-		}
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.project {
-			transition: none;
-		}
-		.project::after {
-			transition: none;
-		}
-		.project:hover,
-		.project:focus-within {
-			transform: none;
-		}
-		.project-media img {
-			transition: none;
-		}
-		.project:hover .project-media img,
-		.project:focus-within .project-media img {
-			transform: none;
-		}
-	}
-</style>
+	</footer>
+</GlassCard>

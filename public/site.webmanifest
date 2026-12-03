@@ -1,11 +1,11 @@
 {
-  "name": "Jeremmy F. Gonzalez",
+  "name": "Jeremmy F. Gonzalez — Desarrollador de software",
   "short_name": "Jeremmy G.",
   "icons": [
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
   ],
-  "theme_color": "#070815",
-  "background_color": "#070815",
+  "theme_color": "#F8FAF8",
+  "background_color": "#F8FAF8",
   "display": "standalone"
 }

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import AmbientBackdrop from '../components/AmbientBackdrop.astro';
 
 interface Props {
 	title?: string;
@@ -13,25 +14,118 @@ const {
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
-		<meta name="color-scheme" content="dark" />
+		<meta name="color-scheme" content="light dark" />
+		<meta name="theme-color" content="#F8FAF8" />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="es_ES" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+
 		<link rel="icon" href="/favicon.ico" sizes="any" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<link rel="manifest" href="/site.webmanifest" />
-		<meta name="theme-color" content="#070815" />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&family=Source+Code+Pro:wght@500&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+			rel="stylesheet"
+		/>
+
+		<script is:inline>
+			(() => {
+				const KEY = 'jg-theme';
+				const root = document.documentElement;
+				const media = window.matchMedia('(prefers-color-scheme: dark)');
+				let choice = 'system';
+				try {
+					const saved = localStorage.getItem(KEY);
+					if (saved === 'light' || saved === 'dark' || saved === 'system') choice = saved;
+				} catch (error) {
+					/* localStorage puede no estar disponible */
+				}
+				const isDark = choice === 'dark' || (choice === 'system' && media.matches);
+				root.classList.toggle('dark', isDark);
+				root.dataset.theme = choice;
+				root.style.colorScheme = isDark ? 'dark' : 'light';
+				const meta = document.querySelector('meta[name="theme-color"]');
+				if (meta) meta.setAttribute('content', isDark ? '#111413' : '#F8FAF8');
+			})();
+		</script>
+
 		<title>{title}</title>
-		<script is:inline>document.documentElement.classList.add('js');</script>
 	</head>
-	<body>
-		<div class="bg-grid" aria-hidden="true"></div>
-		<slot />
+
+	<body
+		class="relative bg-light-surface font-body text-light-on-surface antialiased transition-colors duration-state-change dark:bg-dark-surface dark:text-dark-on-surface"
+	>
+		<a
+			href="#contenido"
+			class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-[8px] focus:bg-light-primary focus:px-gutter-md focus:py-gutter-sm focus:font-label focus:text-label-lg focus:text-light-on-primary dark:focus:bg-dark-primary dark:focus:text-dark-on-primary"
+		>
+			Saltar al contenido
+		</a>
+
+		<AmbientBackdrop />
+
+		<div class="relative flex min-h-screen flex-col">
+			<slot />
+		</div>
+
+		<script is:inline>
+			(() => {
+				const KEY = 'jg-theme';
+				const root = document.documentElement;
+				const media = window.matchMedia('(prefers-color-scheme: dark)');
+				const buttons = Array.from(document.querySelectorAll('[data-theme-choice]'));
+				let choice = root.dataset.theme || 'system';
+
+				const apply = () => {
+					const isDark = choice === 'dark' || (choice === 'system' && media.matches);
+					root.classList.toggle('dark', isDark);
+					root.dataset.theme = choice;
+					root.style.colorScheme = isDark ? 'dark' : 'light';
+					const meta = document.querySelector('meta[name="theme-color"]');
+					if (meta) meta.setAttribute('content', isDark ? '#111413' : '#F8FAF8');
+					buttons.forEach((button) => {
+						button.setAttribute('aria-pressed', String(button.dataset.themeChoice === choice));
+					});
+				};
+
+				const setTheme = (next) => {
+					if (next !== 'light' && next !== 'dark' && next !== 'system') return;
+					choice = next;
+					try {
+						localStorage.setItem(KEY, next);
+					} catch (error) {
+						/* localStorage puede no estar disponible */
+					}
+					apply();
+				};
+
+				buttons.forEach((button) => {
+					button.addEventListener('click', () => setTheme(button.dataset.themeChoice));
+				});
+
+				media.addEventListener('change', () => {
+					if (choice === 'system') apply();
+				});
+
+				apply();
+			})();
+		</script>
 	</body>
 </html>

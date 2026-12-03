@@ -1,0 +1,159 @@
+---
+import { profile, serviceOptions } from '../data/content';
+
+const defaultService = serviceOptions[0];
+---
+
+<div
+	class="flex flex-col gap-gutter-lg rounded-xl border border-light-surface-container-lowest bg-light-surface-container-lowest/80 p-gutter-lg shadow-sm ring-1 ring-light-outline-variant/60 backdrop-blur-lg dark:border-dark-outline-variant/60 dark:bg-dark-surface-container-low/80 dark:ring-dark-outline-variant/30 lg:p-gutter-xl"
+>
+	<div class="flex flex-col gap-gutter-xs">
+		<h2
+			class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface lg:text-headline-lg"
+		>
+			Solicitar presupuesto o contacto
+		</h2>
+		<p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+			Escríbeme por aquí o directo a <a
+				href={`mailto:${profile.email}`}
+				class="font-label text-light-primary underline-offset-2 hover:underline dark:text-dark-primary"
+				>{profile.email}</a
+			>.
+		</p>
+	</div>
+
+	<form id="quote-form" class="flex flex-col gap-gutter-lg" novalidate>
+		<fieldset class="flex flex-col gap-gutter-sm">
+			<legend class="mb-gutter-sm font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+				¿Qué tipo de solución buscas?
+			</legend>
+			<div class="flex flex-wrap gap-gutter-sm">
+				{
+					serviceOptions.map((option, index) => (
+						<button
+							type="button"
+							data-service={option}
+							aria-pressed={index === 0 ? 'true' : 'false'}
+							class="service-chip rounded-sm border border-light-outline-variant/60 bg-light-surface-container-lowest/75 px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant backdrop-blur-md transition-colors duration-state-change hover:border-light-primary aria-pressed:border-light-primary aria-pressed:bg-light-primary aria-pressed:text-light-on-primary dark:border-dark-outline-variant/60 dark:bg-dark-surface-container-low/75 dark:text-dark-on-surface-variant dark:hover:border-dark-primary dark:aria-pressed:border-dark-primary dark:aria-pressed:bg-dark-primary dark:aria-pressed:text-dark-on-primary"
+						>
+							{option}
+						</button>
+					))
+				}
+			</div>
+			<input type="hidden" name="servicio" id="service-input" value={defaultService} />
+		</fieldset>
+
+		<div class="grid grid-cols-1 gap-gutter-md md:grid-cols-2">
+			<label class="flex flex-col gap-gutter-xs">
+				<span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+					Tu nombre o comercio
+				</span>
+				<input
+					type="text"
+					name="nombre"
+					required
+					placeholder="Ej. Laura Méndez · Studio Aura"
+					class="w-full rounded-[8px] border border-light-outline-variant/70 bg-light-surface-container-lowest/80 px-gutter-md py-3 font-body text-body-md text-light-on-surface transition-colors duration-state-change placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary dark:border-dark-outline-variant/70 dark:bg-dark-surface-container/80 dark:text-dark-on-surface dark:placeholder:text-dark-outline dark:focus:border-dark-primary dark:focus:ring-dark-primary"
+				/>
+			</label>
+
+			<label class="flex flex-col gap-gutter-xs">
+				<span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+					Correo o WhatsApp
+				</span>
+				<div class="relative flex items-center">
+					<span
+						class="material-symbols-outlined pointer-events-none absolute left-3 text-title-md text-light-outline dark:text-dark-outline"
+						aria-hidden="true">mail</span
+					>
+					<input
+						type="text"
+						name="contacto"
+						required
+						placeholder="correo@tucomercio.com"
+						class="w-full rounded-[8px] border border-light-outline-variant/70 bg-light-surface-container-lowest/80 py-3 pl-10 pr-gutter-md font-body text-body-md text-light-on-surface transition-colors duration-state-change placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary dark:border-dark-outline-variant/70 dark:bg-dark-surface-container/80 dark:text-dark-on-surface dark:placeholder:text-dark-outline dark:focus:border-dark-primary dark:focus:ring-dark-primary"
+					/>
+				</div>
+			</label>
+		</div>
+
+		<label class="flex flex-col gap-gutter-xs">
+			<span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+				Cuéntame brevemente qué necesitas
+			</span>
+			<textarea
+				name="mensaje"
+				rows="3"
+				required
+				placeholder="Ej. Necesito una tienda en WordPress con pasarela de pedidos a WhatsApp..."
+				class="w-full rounded-[8px] border border-light-outline-variant/70 bg-light-surface-container-lowest/80 px-gutter-md py-3 font-body text-body-md text-light-on-surface transition-colors duration-state-change placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary dark:border-dark-outline-variant/70 dark:bg-dark-surface-container/80 dark:text-dark-on-surface dark:placeholder:text-dark-outline dark:focus:border-dark-primary dark:focus:ring-dark-primary"
+			></textarea>
+		</label>
+
+		<div class="flex flex-col justify-between gap-gutter-md sm:flex-row sm:items-center">
+			<span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+				Trabajo remoto · Medio tiempo o por tareas
+			</span>
+			<button
+				type="submit"
+				class="inline-flex items-center justify-center gap-gutter-sm rounded-[8px] border border-light-primary bg-light-primary px-gutter-lg py-2.5 font-label text-label-lg whitespace-nowrap text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:border-dark-primary dark:bg-dark-primary dark:text-dark-on-primary dark:hover:bg-dark-primary/90"
+			>
+				Enviar solicitud
+			</button>
+		</div>
+
+		<div
+			id="form-feedback"
+			class="hidden rounded-[8px] border border-light-primary bg-light-surface-variant/80 p-gutter-md text-light-on-surface dark:border-dark-primary dark:bg-dark-surface-variant/80 dark:text-dark-on-surface"
+			role="status"
+			aria-live="polite"
+		>
+			<p class="font-body text-body-sm">
+				Solicitud recibida. Jeremmy se pondrá en contacto contigo desde {profile.email}.
+			</p>
+		</div>
+	</form>
+</div>
+
+<script is:inline>
+	(() => {
+		const form = document.getElementById('quote-form');
+		const feedback = document.getElementById('form-feedback');
+		const serviceInput = document.getElementById('service-input');
+		if (!form || !feedback) return;
+
+		const chips = Array.from(document.querySelectorAll('.service-chip'));
+
+		const selectService = (service) => {
+			chips.forEach((chip) => {
+				chip.setAttribute('aria-pressed', String(chip.dataset.service === service));
+			});
+			if (serviceInput) serviceInput.value = service;
+		};
+
+		chips.forEach((chip) => {
+			chip.addEventListener('click', () => selectService(chip.dataset.service));
+		});
+
+		document.querySelectorAll('.preselect-link').forEach((link) => {
+			link.addEventListener('click', () => {
+				const service = link.dataset.preselect;
+				if (service) selectService(service);
+			});
+		});
+
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			if (!form.checkValidity()) {
+				form.reportValidity();
+				return;
+			}
+			const selected = serviceInput ? serviceInput.value : '';
+			feedback.classList.remove('hidden');
+			form.reset();
+			selectService(selected);
+			feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+		});
+	})();
+</script>

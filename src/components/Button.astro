@@ -1,0 +1,45 @@
+---
+interface Props {
+	href?: string;
+	variant?: 'primary' | 'secondary';
+	size?: 'md' | 'compact';
+	type?: 'button' | 'submit';
+	class?: string;
+	[key: string]: any;
+}
+
+const {
+	href,
+	variant = 'primary',
+	size = 'md',
+	type = 'button',
+	class: className = '',
+	...rest
+} = Astro.props;
+
+const Tag = href ? 'a' : 'button';
+
+const base =
+	'inline-flex items-center justify-center gap-gutter-sm rounded-[8px] border font-label whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary';
+
+const sizes = {
+	md: 'px-gutter-lg py-2.5 text-label-lg',
+	compact: 'px-gutter-md py-2 text-label-md',
+};
+
+const variants = {
+	primary:
+		'border-light-primary bg-light-primary text-light-on-primary hover:bg-light-primary-container dark:border-dark-primary dark:bg-dark-primary dark:text-dark-on-primary dark:hover:bg-dark-primary/90',
+	secondary:
+		'border-light-outline-variant/70 bg-light-surface-container-lowest/75 text-light-primary backdrop-blur-md hover:border-light-primary hover:bg-light-surface-container-lowest dark:border-dark-outline-variant/70 dark:bg-dark-surface-container-low/75 dark:text-dark-primary dark:hover:border-dark-primary dark:hover:bg-dark-surface-container',
+};
+---
+
+<Tag
+	href={href}
+	type={href ? undefined : type}
+	class:list={[base, sizes[size], variants[variant], className]}
+	{...rest}
+>
+	<slot />
+</Tag>

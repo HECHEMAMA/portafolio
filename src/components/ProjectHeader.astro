@@ -1,0 +1,25 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import Button from './Button.astro';
+---
+
+<header
+	class="sticky top-0 z-30 border-b border-light-outline-variant/50 bg-light-surface-container-lowest/75 backdrop-blur-md dark:border-dark-outline-variant/50 dark:bg-dark-surface-container-low/75"
+>
+	<div
+		class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-gutter-md px-gutter-md lg:px-gutter-xl"
+	>
+		<a
+			href="/#proyectos"
+			class="inline-flex shrink-0 items-center gap-gutter-sm rounded-sm font-label text-label-lg text-light-on-surface transition-colors duration-state-change hover:text-light-primary dark:text-dark-on-surface dark:hover:text-dark-primary"
+		>
+			<span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+			<span>Volver al portafolio</span>
+		</a>
+
+		<div class="flex shrink-0 items-center gap-gutter-sm">
+			<ThemeToggle />
+			<Button href="/#contacto" class="max-md:hidden">Cotizar proyecto similar</Button>
+		</div>
+	</div>
+</header>
