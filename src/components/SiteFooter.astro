@@ -1,15 +1,11 @@
 ---
-import { profile } from '../data/content';
+import { profile } from "../data/content";
 
 const year = new Date().getFullYear();
 ---
 
-<footer
-	class="border-t border-light-outline-variant/50 bg-light-surface-container-lowest/60 backdrop-blur-md dark:border-dark-outline-variant/50 dark:bg-dark-surface-container-low/60"
->
-	<div
-		class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-gutter-md px-gutter-md py-gutter-lg sm:flex-row sm:items-center lg:px-gutter-xl"
-	>
+<footer class="border-t border-light-outline-variant/50 bg-light-surface-container-lowest/60 backdrop-blur-md dark:border-dark-outline-variant/50 dark:bg-dark-surface-container-low/60">
+	<div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-gutter-md px-gutter-md py-gutter-lg sm:flex-row sm:items-center lg:px-gutter-xl">
 		<span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
 			© {year} {profile.name} · Venezuela (UTC-4)
 		</span>

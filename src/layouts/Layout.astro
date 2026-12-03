@@ -1,6 +1,7 @@
 ---
-import '../styles/global.css';
-import AmbientBackdrop from '../components/AmbientBackdrop.astro';
+import "../styles/global.css";
+import AmbientBackdrop from "../components/AmbientBackdrop.astro";
+import { ClientRouter } from "astro:transitions";
 
 interface Props {
 	title?: string;
@@ -8,8 +9,8 @@ interface Props {
 }
 
 const {
-	title = 'Jeremmy F. Gonzalez | Desarrollador de software',
-	description = 'Portafolio de Jeremmy F. Gonzalez, desarrollador de software en Venezuela. PHP, Laravel, Python, IA, WordPress y proyectos destacados.',
+	title = "Jeremmy F. Gonzalez | Desarrollador de software",
+	description = "Portafolio de Jeremmy F. Gonzalez, desarrollador de software en Venezuela. PHP, Laravel, Python, IA, WordPress y proyectos destacados.",
 } = Astro.props;
 ---
 
@@ -26,12 +27,27 @@ const {
 		<meta property="og:locale" content="es_ES" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
+		<ClientRouter />
 
 		<link rel="icon" href="/favicon.ico" sizes="any" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
-		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="32x32"
+			href="/favicon-32.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="16x16"
+			href="/favicon-16.png"
+		/>
+		<link
+			rel="apple-touch-icon"
+			sizes="180x180"
+			href="/apple-touch-icon.png"
+		/>
 		<link rel="manifest" href="/site.webmanifest" />
 
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,31 +63,39 @@ const {
 
 		<script is:inline>
 			(() => {
-				const KEY = 'jg-theme';
+				const KEY = "jg-theme";
 				const root = document.documentElement;
-				const media = window.matchMedia('(prefers-color-scheme: dark)');
-				let choice = 'system';
+				const media = window.matchMedia("(prefers-color-scheme: dark)");
+				let choice = "system";
 				try {
 					const saved = localStorage.getItem(KEY);
-					if (saved === 'light' || saved === 'dark' || saved === 'system') choice = saved;
+					if (
+						saved === "light" ||
+						saved === "dark" ||
+						saved === "system"
+					)
+						choice = saved;
 				} catch (error) {
 					/* localStorage puede no estar disponible */
 				}
-				const isDark = choice === 'dark' || (choice === 'system' && media.matches);
-				root.classList.toggle('dark', isDark);
+				const isDark =
+					choice === "dark" || (choice === "system" && media.matches);
+				root.classList.toggle("dark", isDark);
 				root.dataset.theme = choice;
-				root.style.colorScheme = isDark ? 'dark' : 'light';
+				root.style.colorScheme = isDark ? "dark" : "light";
 				const meta = document.querySelector('meta[name="theme-color"]');
-				if (meta) meta.setAttribute('content', isDark ? '#111413' : '#F8FAF8');
+				if (meta)
+					meta.setAttribute(
+						"content",
+						isDark ? "#111413" : "#F8FAF8",
+					);
 			})();
 		</script>
 
 		<title>{title}</title>
 	</head>
 
-	<body
-		class="relative bg-light-surface font-body text-light-on-surface antialiased transition-colors duration-state-change dark:bg-dark-surface dark:text-dark-on-surface"
-	>
+	<body class="relative bg-light-surface font-body text-light-on-surface antialiased transition-colors duration-state-change dark:bg-dark-surface dark:text-dark-on-surface">
 		<a
 			href="#contenido"
 			class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-[8px] focus:bg-light-primary focus:px-gutter-md focus:py-gutter-sm focus:font-label focus:text-label-lg focus:text-light-on-primary dark:focus:bg-dark-primary dark:focus:text-dark-on-primary"
@@ -87,44 +111,135 @@ const {
 
 		<script is:inline>
 			(() => {
-				const KEY = 'jg-theme';
-				const root = document.documentElement;
-				const media = window.matchMedia('(prefers-color-scheme: dark)');
-				const buttons = Array.from(document.querySelectorAll('[data-theme-choice]'));
-				let choice = root.dataset.theme || 'system';
+				const loadAvatar = () => {
+					const avatar = document.querySelector("img[data-github-user]");
+					if (!avatar) return;
+					const user = avatar.getAttribute("data-github-user");
+					const size = avatar.getAttribute("data-avatar-size") || "240";
+					fetch(`https://api.github.com/users/${encodeURIComponent(user)}`, {
+						headers: { Accept: "application/vnd.github+json" },
+					})
+						.then((res) => (res.ok ? res.json() : null))
+						.then((data) => {
+							if (data && data.avatar_url) {
+								const next = `${data.avatar_url}${data.avatar_url.includes("?") ? "&" : "?"}s=${size}`;
+								if (avatar.src !== next) avatar.src = next;
+							}
+						})
+						.catch(() => {});
+				};
+				document.addEventListener("astro:page-load", loadAvatar);
+			})();
+		</script>
+		<script is:inline>
+			(() => {
+				const SCROLL_KEY = "jg:index-scroll-y";
+				const RETURN_KEY = "jg:restore-index-scroll";
 
-				const apply = () => {
-					const isDark = choice === 'dark' || (choice === 'system' && media.matches);
-					root.classList.toggle('dark', isDark);
+				document.addEventListener("astro:before-preparation", (event) => {
+					try {
+						if (
+							location.pathname === "/" &&
+							new URL(event.to, location.origin).pathname.startsWith("/proyectos/")
+						) {
+							sessionStorage.setItem(SCROLL_KEY, String(window.scrollY));
+						}
+					} catch (error) {
+						/* sessionStorage puede no estar disponible */
+					}
+				});
+
+				document.addEventListener("click", (event) => {
+					const target = event.target;
+					if (!(target instanceof Element)) return;
+					const link = target.closest("a[data-return-portfolio]");
+					if (!link) return;
+					try {
+						sessionStorage.setItem(RETURN_KEY, "1");
+					} catch (error) {
+						/* sessionStorage puede no estar disponible */
+					}
+				});
+
+				document.addEventListener("astro:after-swap", () => {
+					if (location.pathname !== "/") return;
+					try {
+						if (sessionStorage.getItem(RETURN_KEY) !== "1") return;
+						sessionStorage.removeItem(RETURN_KEY);
+						const y = sessionStorage.getItem(SCROLL_KEY);
+						if (y === null) return;
+						window.scrollTo({ top: Number.parseInt(y, 10) || 0, left: 0, behavior: "instant" });
+						if (location.hash === "#proyectos") {
+							history.replaceState(history.state, "", "/");
+						}
+					} catch (error) {
+						/* sessionStorage puede no estar disponible */
+					}
+				});
+			})();
+		</script>
+		<script is:inline>
+			(() => {
+				const KEY = "jg-theme";
+				const root = document.documentElement;
+				const media = window.matchMedia("(prefers-color-scheme: dark)");
+
+				const getChoice = () => {
+					try {
+						const saved = localStorage.getItem(KEY);
+						if (saved === "light" || saved === "dark" || saved === "system")
+							return saved;
+					} catch (error) {
+						/* localStorage puede no estar disponible */
+					}
+					return "system";
+				};
+
+				const apply = (choice = getChoice()) => {
+					const isDark =
+						choice === "dark" || (choice === "system" && media.matches);
+					root.classList.toggle("dark", isDark);
 					root.dataset.theme = choice;
-					root.style.colorScheme = isDark ? 'dark' : 'light';
+					root.style.colorScheme = isDark ? "dark" : "light";
 					const meta = document.querySelector('meta[name="theme-color"]');
-					if (meta) meta.setAttribute('content', isDark ? '#111413' : '#F8FAF8');
-					buttons.forEach((button) => {
-						button.setAttribute('aria-pressed', String(button.dataset.themeChoice === choice));
+					if (meta)
+						meta.setAttribute("content", isDark ? "#111413" : "#F8FAF8");
+					document.querySelectorAll("[data-theme-choice]").forEach((button) => {
+						button.setAttribute(
+							"aria-pressed",
+							String(button.dataset.themeChoice === choice),
+						);
 					});
 				};
 
 				const setTheme = (next) => {
-					if (next !== 'light' && next !== 'dark' && next !== 'system') return;
-					choice = next;
+					if (next !== "light" && next !== "dark" && next !== "system") return;
 					try {
 						localStorage.setItem(KEY, next);
 					} catch (error) {
 						/* localStorage puede no estar disponible */
 					}
-					apply();
+					apply(next);
 				};
 
-				buttons.forEach((button) => {
-					button.addEventListener('click', () => setTheme(button.dataset.themeChoice));
+				// Apply before swap to avoid theme flash on view transitions.
+				document.addEventListener("astro:after-swap", () => apply());
+
+				// Re-bind buttons after every navigation (initial load included).
+				document.addEventListener("astro:page-load", () => {
+					apply();
+					document.querySelectorAll("[data-theme-choice]").forEach((button) => {
+						if (button.dataset.themeBound === "true") return;
+						button.dataset.themeBound = "true";
+						button.addEventListener("click", () =>
+							setTheme(button.dataset.themeChoice),
+						);
+					});
 				});
 
-				media.addEventListener('change', () => {
-					if (choice === 'system') apply();
+				media.addEventListener("change", () => {
+					if (getChoice() === "system") apply("system");
 				});
-
-				apply();
 			})();
 		</script>
 	</body>

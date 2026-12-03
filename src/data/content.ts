@@ -83,7 +83,7 @@ export const services: Service[] = [
 	},
 ];
 
-export type ProjectCategory = 'laravel' | 'ia' | 'wordpress';
+export type ProjectCategory = 'Astro' | 'laravel' | 'ia' | 'wordpress';
 
 export interface ProjectMetric {
 	value: string;

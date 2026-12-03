@@ -118,42 +118,49 @@ const defaultService = serviceOptions[0];
 
 <script is:inline>
 	(() => {
-		const form = document.getElementById('quote-form');
-		const feedback = document.getElementById('form-feedback');
-		const serviceInput = document.getElementById('service-input');
-		if (!form || !feedback) return;
+		const bindQuoteForm = () => {
+			const form = document.getElementById('quote-form');
+			const feedback = document.getElementById('form-feedback');
+			const serviceInput = document.getElementById('service-input');
+			if (!form || !feedback || form.dataset.bound === 'true') return;
+			form.dataset.bound = 'true';
 
-		const chips = Array.from(document.querySelectorAll('.service-chip'));
+			const chips = Array.from(document.querySelectorAll('.service-chip'));
 
-		const selectService = (service) => {
+			const selectService = (service) => {
+				chips.forEach((chip) => {
+					chip.setAttribute('aria-pressed', String(chip.dataset.service === service));
+				});
+				if (serviceInput) serviceInput.value = service;
+			};
+
 			chips.forEach((chip) => {
-				chip.setAttribute('aria-pressed', String(chip.dataset.service === service));
+				chip.addEventListener('click', () => selectService(chip.dataset.service));
 			});
-			if (serviceInput) serviceInput.value = service;
+
+			document.querySelectorAll('.preselect-link').forEach((link) => {
+				if (link.dataset.preselectBound === 'true') return;
+				link.dataset.preselectBound = 'true';
+				link.addEventListener('click', () => {
+					const service = link.dataset.preselect;
+					if (service) selectService(service);
+				});
+			});
+
+			form.addEventListener('submit', (event) => {
+				event.preventDefault();
+				if (!form.checkValidity()) {
+					form.reportValidity();
+					return;
+				}
+				const selected = serviceInput ? serviceInput.value : '';
+				feedback.classList.remove('hidden');
+				form.reset();
+				selectService(selected);
+				feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+			});
 		};
 
-		chips.forEach((chip) => {
-			chip.addEventListener('click', () => selectService(chip.dataset.service));
-		});
-
-		document.querySelectorAll('.preselect-link').forEach((link) => {
-			link.addEventListener('click', () => {
-				const service = link.dataset.preselect;
-				if (service) selectService(service);
-			});
-		});
-
-		form.addEventListener('submit', (event) => {
-			event.preventDefault();
-			if (!form.checkValidity()) {
-				form.reportValidity();
-				return;
-			}
-			const selected = serviceInput ? serviceInput.value : '';
-			feedback.classList.remove('hidden');
-			form.reset();
-			selectService(selected);
-			feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-		});
+		document.addEventListener('astro:page-load', bindQuoteForm);
 	})();
 </script>

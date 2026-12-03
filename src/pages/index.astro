@@ -342,25 +342,4 @@ import {
 	</main>
 
 	<SiteFooter />
-
-	<script is:inline>
-		(() => {
-			const avatar = document.querySelector('img[data-github-user]');
-			if (avatar) {
-				const user = avatar.getAttribute('data-github-user');
-				const size = avatar.getAttribute('data-avatar-size') || '240';
-				fetch(`https://api.github.com/users/${encodeURIComponent(user)}`, {
-					headers: { Accept: 'application/vnd.github+json' },
-				})
-					.then((res) => (res.ok ? res.json() : null))
-					.then((data) => {
-						if (data && data.avatar_url) {
-							const next = `${data.avatar_url}${data.avatar_url.includes('?') ? '&' : '?'}s=${size}`;
-							if (avatar.src !== next) avatar.src = next;
-						}
-					})
-					.catch(() => {});
-			}
-		})();
-	</script>
 </Layout>

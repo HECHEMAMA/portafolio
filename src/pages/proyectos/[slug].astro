@@ -47,6 +47,7 @@ const detail = project.detail!;
 				</div>
 				<h1
 					class="text-balance font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface lg:text-display-lg"
+					transition:name={`project-title-${project.slug}`}
 				>
 					{project.title}
 				</h1>
@@ -91,6 +92,7 @@ const detail = project.detail!;
 							class="h-72 w-full rounded-lg border border-light-outline-variant/50 object-cover dark:border-dark-outline-variant/50 lg:h-96"
 							loading="eager"
 							decoding="async"
+							transition:name={`project-image-${project.slug}`}
 						/>
 					</div>
 				)
